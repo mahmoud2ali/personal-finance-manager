@@ -1,17 +1,20 @@
 package com.personalfinance.presentation;
 
 import com.personalfinance.presentation.category.CategoryMenu;
+import com.personalfinance.presentation.transaction.TransactionMenu;
 
 import java.util.Scanner;
 
 public class MainMenu {
     private final Scanner scanner;
     private final CategoryMenu categoryMenu;
+    private final TransactionMenu transactionMenu;
 
-    public MainMenu(Scanner scanner, CategoryMenu categoryMenu)
+    public MainMenu(Scanner scanner, CategoryMenu categoryMenu, TransactionMenu transactionMenu)
     {
         this.scanner = scanner;
         this.categoryMenu = categoryMenu;
+        this.transactionMenu = transactionMenu;
     }
 
 
@@ -31,7 +34,7 @@ public class MainMenu {
 
             switch (choice) {
                 case 1 -> categoryMenu.show();
-                case 2 -> System.out.println("Transactions module coming soon.");
+                case 2 -> transactionMenu.show();
                 case 3 -> System.out.println("Financial summary coming soon.");
                 case 0 -> System.out.println("Goodbye!");
                 default -> System.out.println("Invalid option.");
