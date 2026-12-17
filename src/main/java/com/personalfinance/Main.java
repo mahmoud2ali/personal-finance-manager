@@ -1,12 +1,16 @@
 package com.personalfinance;
 
 import com.personalfinance.application.category.CategoryService;
+import com.personalfinance.application.financialSummary.FinancialSummaryService;
 import com.personalfinance.application.transaction.TransactionService;
 import com.personalfinance.domain.repository.CategoryRepository;
+import com.personalfinance.domain.repository.FinancialSummaryRepository;
 import com.personalfinance.domain.repository.TransactionRepository;
 import com.personalfinance.infrastructure.persistence.config.DatabaseConfig;
 import com.personalfinance.infrastructure.persistence.jdbc.JdbcCategoryRepository;
+import com.personalfinance.infrastructure.persistence.jdbc.JdbcFinancialSummaryRepository;
 import com.personalfinance.infrastructure.persistence.jdbc.JdbcTransactionRepository;
+import com.personalfinance.presentation.FinancialSummary.FinancialSummaryMenu;
 import com.personalfinance.presentation.category.CategoryMenu;
 import com.personalfinance.presentation.MainMenu;
 import com.personalfinance.presentation.transaction.TransactionMenu;
@@ -24,14 +28,19 @@ public class Main {
 
         CategoryRepository categoryRepository = new JdbcCategoryRepository(dataSource);
         CategoryService categoryService = new CategoryService(categoryRepository);
+        CategoryMenu categoryMenu = new CategoryMenu(scanner, categoryService);
 
         TransactionRepository transactionRepository = new JdbcTransactionRepository(dataSource);
         TransactionService transactionService = new TransactionService(transactionRepository);
         TransactionMenu transactionMenu = new TransactionMenu(transactionService , scanner);
 
-        CategoryMenu categoryMenu = new CategoryMenu(scanner, categoryService);
+        FinancialSummaryRepository financialSummaryRepository = new JdbcFinancialSummaryRepository(dataSource);
+        FinancialSummaryService financialSummaryService = new FinancialSummaryService(financialSummaryRepository);
+        FinancialSummaryMenu financialSummaryMenu = new FinancialSummaryMenu(financialSummaryService, scanner);
 
-        MainMenu mainMenu = new MainMenu(scanner, categoryMenu, transactionMenu);
+
+
+        MainMenu mainMenu = new MainMenu(scanner, categoryMenu, transactionMenu, financialSummaryMenu);
 
         mainMenu.show();
     }

@@ -1,5 +1,6 @@
 package com.personalfinance.presentation;
 
+import com.personalfinance.presentation.FinancialSummary.FinancialSummaryMenu;
 import com.personalfinance.presentation.category.CategoryMenu;
 import com.personalfinance.presentation.transaction.TransactionMenu;
 
@@ -9,12 +10,14 @@ public class MainMenu {
     private final Scanner scanner;
     private final CategoryMenu categoryMenu;
     private final TransactionMenu transactionMenu;
+    private final FinancialSummaryMenu financialSummaryMenu;
 
-    public MainMenu(Scanner scanner, CategoryMenu categoryMenu, TransactionMenu transactionMenu)
+    public MainMenu(Scanner scanner, CategoryMenu categoryMenu, TransactionMenu transactionMenu, FinancialSummaryMenu financialSummaryMenu)
     {
         this.scanner = scanner;
         this.categoryMenu = categoryMenu;
         this.transactionMenu = transactionMenu;
+        this.financialSummaryMenu= financialSummaryMenu;
     }
 
 
@@ -35,7 +38,7 @@ public class MainMenu {
             switch (choice) {
                 case 1 -> categoryMenu.show();
                 case 2 -> transactionMenu.show();
-                case 3 -> System.out.println("Financial summary coming soon.");
+                case 3 -> financialSummaryMenu.show();
                 case 0 -> System.out.println("Goodbye!");
                 default -> System.out.println("Invalid option.");
             }
